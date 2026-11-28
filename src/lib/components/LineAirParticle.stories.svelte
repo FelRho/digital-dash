@@ -21,7 +21,7 @@
 </script>
 
 {#snippet template(args: ComponentProps<typeof LineAirParticle>)}
-	<svg width="400" height="400" viewBox="0 0 400 400" class="rounded bg-neutral-950">
+	<svg width="400" height="400" viewBox="0 0 400 400">
 		<LineAirParticle {...args} />
 	</svg>
 {/snippet}

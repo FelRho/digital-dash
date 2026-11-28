@@ -22,7 +22,7 @@
 </script>
 
 {#snippet template(args: ComponentProps<typeof DotDigits>)}
-	<svg width="320" height="420" viewBox="0 0 320 420" class="rounded bg-neutral-950">
+	<svg width="320" height="420" viewBox="0 0 320 420">
 		<DotDigits {...args} />
 	</svg>
 {/snippet}
