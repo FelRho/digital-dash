@@ -32,4 +32,4 @@
 	<line x1={x - 160} y1={y} x2={x} y2={y} stroke="orange" class="stroke-3" />
 </g>
 
-<text x={x - ((""+value).length + 5) * 5 / 2} y={y+50}>{value} KM/H</text>
+<text x={x - ((('' + value).length + 5) * 5) / 2} y={y + 50}>{value} KM/H</text>

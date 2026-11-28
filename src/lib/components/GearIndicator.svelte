@@ -2,7 +2,7 @@
 	import type { Gear } from '#lib/gear.ts';
 	import DotDigits from './DotDigits.svelte';
 
-	let { x, y, gear, classic }: { x: number; y: number; gear: Gear, classic: boolean } = $props();
+	let { x, y, gear, classic }: { x: number; y: number; gear: Gear; classic: boolean } = $props();
 
 	const height = 400;
 	const aspectRatio = 1.2;
@@ -12,7 +12,7 @@
 <rect {x} {y} {width} {height} fill="black" stroke="black" rx={10} />
 
 {#if classic}
-    <DotDigits x={x+ 65} y={y+50} gear={gear}/>
+	<DotDigits x={x + 65} y={y + 50} {gear} />
 {:else}
 	<text
 		x={x + width / 2}

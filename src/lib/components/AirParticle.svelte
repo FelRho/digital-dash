@@ -10,7 +10,7 @@
 	const y1 = getRandomIntInclusive(y + outsideOffset, y - outsideOffset);
 	const x2 = x + getRandomRunnerTarget();
 	const y2 = y + getRandomRunnerTarget();
-	const timing = getRandomInt(2)
+	const timing = getRandomInt(2);
 
 	function getRandomInt(max: number) {
 		return Math.random() * max;

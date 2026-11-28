@@ -6,7 +6,6 @@
 
 	const offset = 50;
 	let activeMatrix: number[][] = $derived(GLYPHS[gear] || GLYPHS.N);
-
 </script>
 
 <defs>
@@ -24,7 +23,7 @@
 		{@const isOn = cell === 1}
 		<circle
 			cx={x + offset * colIdx}
-			cy={y + offset  * rowIdx}
+			cy={y + offset * rowIdx}
 			r={20}
 			fill={isOn ? 'red' : 'black'}
 			filter={isOn ? 'url(#led-glow)' : undefined}

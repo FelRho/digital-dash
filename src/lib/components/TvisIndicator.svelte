@@ -1,6 +1,6 @@
 <script lang="ts">
 	import BooleanIndicator from './BooleanIndicator.svelte';
-import LineAirParticle from './LineAirParticle.svelte';
+	import LineAirParticle from './LineAirParticle.svelte';
 
 	let { enabled, x, y }: { enabled: boolean; x: number; y: number } = $props();
 
@@ -16,12 +16,12 @@ import LineAirParticle from './LineAirParticle.svelte';
 
 <circle cx={x} cy={y} {r} fill="white" stroke="black" />
 
-<BooleanIndicator x={x-20} y={y - 150} active={enabled} text="TVIS"/>
+<BooleanIndicator x={x - 20} y={y - 150} active={enabled} text="TVIS" />
 
 <circle cx={x - runner_r} cy={y} r={runner_r} fill="white" stroke="black" class="stroke-3" />
 <circle cx={x + runner_r} cy={y} r={runner_r} fill="white" stroke="black" class="stroke-3" />
 
-{#each Array.from({ length: (enabled? particleCount*2 : particleCount) }) as _, index (index)}
+{#each Array.from({ length: enabled ? particleCount * 2 : particleCount }) as _, index (index)}
 	<!-- 
 		<AirParticle x={x + runner_r} {y} centerOffset={runner_r / 2} outsideOffset={150} />
 -->
