@@ -1,5 +1,6 @@
 <script lang="ts">
 	import GearIndicator from '#lib/components/GearIndicator.svelte';
+	import ShiftIndicator from '#lib/components/ShiftIndicator.svelte';
 	import Gauge from '#lib/components/SpeedGauge.svelte';
 	import TvisIndicator from '#lib/components/TvisIndicator.svelte';
 	import { gearDown, gearUp, type Gear } from '#lib/gear.ts';
@@ -27,8 +28,11 @@
 <svg width="1500" height="500" class="border-2 border-amber-500">
 	<Gauge value={rpm} x={250} y={250} />
 	<TvisIndicator enabled={enableTVIS} x={700} y={250} />
-	<GearIndicator x={1000} y={50} gear={currentGear} classic={classicMode} />
-	<!--Boostgauge, Sparc indicator, Coolant Temp x2, RPM, GPS-Speed, RPM-slider -->
+	<!--
+		<GearIndicator x={1000} y={50} gear={currentGear} classic={classicMode} />
+	 -->
+	<ShiftIndicator x={900} y={50} rpm={6000} classic={true}/>
+	<!--Boostgauge, Sparc indicator, Coolant Temp x2, RPM, GPS-Speed, RPM-slider (Shift indicator)-->
 </svg>
 
 <div class="flex justify-between gap-3">
