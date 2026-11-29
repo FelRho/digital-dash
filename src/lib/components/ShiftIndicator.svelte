@@ -4,7 +4,7 @@
 	const width = 500;
 	const height = 30;
 	const gap = 10;
-	const redline = 7500;
+	const redline = 7000;
 
 	function getColor(value: number): string {
 		if (value <= redline / 3) {

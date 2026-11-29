@@ -1,5 +1,4 @@
 <script lang="ts">
-	import GearIndicator from '#lib/components/GearIndicator.svelte';
 	import ShiftIndicator from '#lib/components/ShiftIndicator.svelte';
 	import Gauge from '#lib/components/SpeedGauge.svelte';
 	import TvisIndicator from '#lib/components/TvisIndicator.svelte';
