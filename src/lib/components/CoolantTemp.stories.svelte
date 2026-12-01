@@ -15,17 +15,17 @@
 				control: { type: 'range', min: 200, max: 350, step: 10 }
 			},
 			engnineCoolant: {
-				control: { type: 'range', min: -10, max: 150, step: 10 }
+				control: { type: 'range', min: -10, max: 140, step: 10 }
 			},
 			chargeCoolant: {
-				control: { type: 'range', min: -10, max: 150, step: 10 }
+				control: { type: 'range', min: -10, max: 80, step: 10 }
 			},
 		},
 		args: {
 			x: 250,
 			y: 250,
-			engnineCoolant: 60,
-			chargeCoolant: 50
+			engnineCoolant: 20,
+			chargeCoolant: 20
 		}
 	});
 </script>
@@ -38,6 +38,6 @@
 
 
 <Story name="Running when cold" args={{ engnineCoolant: 15, chargeCoolant: 15 }} {template} />
-<Story name="Running on standard temp" args={{ engnineCoolant: 100, chargeCoolant: 40 }} {template} />
-<Story name="Overheating engine" args={{ engnineCoolant: 150, chargeCoolant: 50 }} {template} />
-<Story name="Overheating charge air cooler" args={{ engnineCoolant: 100, chargeCoolant: 80 }} {template} />
+<Story name="Running on standard temp" args={{ engnineCoolant: 90, chargeCoolant: 50 }} {template} />
+<Story name="Overheating engine" args={{ engnineCoolant: 140, chargeCoolant: 50 }} {template} />
+<Story name="Overheating charge air cooler" args={{ engnineCoolant: 90, chargeCoolant: 80 }} {template} />

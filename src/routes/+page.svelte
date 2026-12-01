@@ -32,7 +32,7 @@
 		<GearIndicator x={1000} y={50} gear={currentGear} classic={classicMode} />
 		<ShiftIndicator x={900} y={50} rpm={6000} classic={true}/>
 	 -->
-		<CoolantTemp x={700} y={250} engnineCoolant={60} chargeCoolant={50}/>
+		<CoolantTemp x={700} y={250} engnineCoolant={-10} chargeCoolant={-10}/>
 	
 	<!--Boostgauge, Sparc indicator, Coolant Temp x2, RPM, GPS-Speed, startup-animation-->
 </svg>
