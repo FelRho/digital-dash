@@ -16,16 +16,12 @@
 			},
 			boost: {
 				control: { type: 'range', min: -0.8, max: 1.6, step: 0.2 }
-			},
-			peakBoost: {
-				control: { type: 'range', min: 1, max: 2, step: 0.1 }
-			},
+			}
 		},
 		args: {
 			x: 250,
 			y: 250,
-			boost: 1.6,
-			peakBoost: 1.6
+			boost: 1
 		}
 	});
 </script>
@@ -35,7 +31,6 @@
 		<BoostGauge {...args} />
 	</svg>
 {/snippet}
-
 
 <Story name="Idle" args={{ boost: -0.8 }} {template} />
 <Story name="Medium RPM" args={{ boost: 1 }} {template} />

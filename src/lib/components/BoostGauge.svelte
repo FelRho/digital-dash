@@ -2,17 +2,16 @@
 	let {
 		x = 220,
 		y = 220,
-		boost = 0.0, // in bar (e.g., -0.8 vacuum to +1.6 boost)
-		peakBoost = null // optional peak hold marker in bar
+		boost = 0.0 // in bar (e.g., -0.8 vacuum to +maxBoost)
 	}: {
 		x?: number;
 		y?: number;
 		boost: number;
-		peakBoost?: number | null;
 	} = $props();
 
-	const minBoost = -0.8; // Vacuum (-0.8 bar)
-	const maxBoost = 1.6; // Max boost (+1.6 bar)
+	// Adjust maxBoost to change how far the dial scale goes (e.g., 1.2, 1.6, 2.0)
+	const minBoost = -0.8;
+	const maxBoost = 1.6;
 	const redlineStart = 1.1; // Overboost warning zone start (like 7k RPM redline)
 
 	const radius = 200;
@@ -23,14 +22,16 @@
 	const pointerLength = 156;
 
 	// Sweep angle matching your speedometer & tachometer (~250° total sweep)
-	// 0.0 bar sits slightly left of top-center (~ -25° from 12 o'clock)
-	const startAngle = -135; // -0.8 bar (bottom-left, matching 0 km/h & 0 RPM)
-	const endAngle = 115; // +1.6 bar (bottom-right, matching 260 km/h & 9 RPM)
+	const startAngle = -135; // minBoost (bottom-left)
+	const endAngle = 115; // maxBoost (bottom-right)
 	const totalSweep = endAngle - startAngle;
 
-	// Generate ticks every 0.1 bar
-	const allSteps = Array.from({ length: 25 }, (_, i) => Number((minBoost + i * 0.1).toFixed(1)));
-	const labeledValues = [-0.8, -0.4, 0.0, 0.4, 0.8, 1.2, 1.6];
+	// Dynamically generate 0.1 bar steps and major labels based on minBoost..maxBoost
+	const stepCount = Math.round((maxBoost - minBoost) * 10);
+	const allSteps = Array.from({ length: stepCount + 1 }, (_, i) =>
+		Number((minBoost + i * 0.1).toFixed(1))
+	);
+	const labeledValues = allSteps.filter((val) => Math.round(val * 10) % 4 === 0);
 
 	/**
 	 * Maps boost pressure (bar) to SVG angle (0° = 12 o'clock, negative = left, positive = right)
@@ -53,7 +54,7 @@
 	}
 
 	/**
-	 * Builds the redline overboost arc (1.1 bar to 1.6 bar) like the 7–9k RPM band
+	 * Builds the redline overboost arc from redlineStart to maxBoost
 	 */
 	function createArcPath(cx: number, cy: number, r: number, fromVal: number, toVal: number) {
 		const a1 = boostToAngle(fromVal);
@@ -65,7 +66,6 @@
 	}
 
 	let needleAngle = $derived(boostToAngle(boost));
-	let peakAngle = $derived(peakBoost !== null ? boostToAngle(peakBoost) : null);
 	let isPositiveBoost = $derived(boost > 0.02);
 	let isOverboost = $derived(boost >= redlineStart);
 
@@ -75,7 +75,7 @@
 
 	function formatLabel(val: number): string {
 		if (val === 0) return '0';
-		return val > 0 ? `${val.toFixed(1)}` : `${val.toFixed(1)}`;
+		return val.toFixed(1);
 	}
 </script>
 
@@ -135,20 +135,16 @@
 		opacity="0.55"
 	/>
 
-	<!-- ==================== TACHOMETER-STYLE REDLINE BAND (1.1 – 1.6 bar) ==================== -->
-	<path
-		d={redlineArcPath}
-		fill="none"
-		stroke="#ef4444"
-		stroke-width="14"
-		opacity="0.28"
-	/>
-	<path
-		d={createArcPath(x, y, tickOuterR - 1, redlineStart, maxBoost)}
-		fill="none"
-		stroke="#ef4444"
-		stroke-width="2.5"
-	/>
+	<!-- ==================== TACHOMETER-STYLE REDLINE BAND ==================== -->
+	{#if maxBoost > redlineStart}
+		<path d={redlineArcPath} fill="none" stroke="#ef4444" stroke-width="14" opacity="0.28" />
+		<path
+			d={createArcPath(x, y, tickOuterR - 1, redlineStart, maxBoost)}
+			fill="none"
+			stroke="#ef4444"
+			stroke-width="2.5"
+		/>
+	{/if}
 
 	<!-- ==================== TICK MARKS & NUMERALS ==================== -->
 	<g filter="url(#green-backlight)">
@@ -195,7 +191,6 @@
 
 	<!-- ==================== MECHANICAL ODOMETER-STYLE READOUT WINDOW ==================== -->
 	<g transform="translate({x - 36}, {y - 68})">
-		<!-- Recessed Drum Housing (inspired by ST185 odometer window) -->
 		<rect
 			x="0"
 			y="0"
@@ -206,10 +201,8 @@
 			stroke="#52525b"
 			stroke-width="1.2"
 		/>
-		<!-- Subtle Vertical Drum Dividers -->
 		<line x1="24" y1="1" x2="24" y2="21" stroke="#27272a" stroke-width="1" />
 		<line x1="48" y1="1" x2="48" y2="21" stroke="#27272a" stroke-width="1" />
-		<!-- Digital Drum Value -->
 		<text
 			x="36"
 			y="12"
@@ -222,10 +215,10 @@
 		</text>
 	</g>
 
-	<!-- Unit Label ("bar" styled like "km/h" on your speedometer) -->
+	<!-- Unit Label ("bar") -->
 	<text x={x} y={y + 88} text-anchor="middle" class="unit-label">bar</text>
 
-	<!-- ==================== ST185 "TURBO" INDICATOR LAMP (like ECONOMY / TURBO light) ==================== -->
+	<!-- ==================== ST185 "TURBO" INDICATOR LAMP ==================== -->
 	<g transform="translate({x}, {y + 58})">
 		<rect
 			x="-30"
@@ -250,33 +243,16 @@
 		</text>
 	</g>
 
-	<!-- Optional Peak-Hold Marker Tick on Outer Rim -->
-	{#if peakAngle !== null}
-		{@const pk1 = clockToCartesian(x, y, tickOuterR + 2, peakAngle)}
-		{@const pk2 = clockToCartesian(x, y, tickOuterR + 9, peakAngle)}
-		<line
-			x1={pk1.x}
-			y1={pk1.y}
-			x2={pk2.x}
-			y2={pk2.y}
-			stroke="#fb923c"
-			stroke-width="2.5"
-			stroke-linecap="round"
-		/>
-	{/if}
-
 	<!-- ==================== GLOWING ORANGE-RED NEEDLE ==================== -->
 	<g
 		class="needle-group"
 		style="transform: rotate({needleAngle}deg); transform-origin: {x}px {y}px;"
 		filter="url(#needle-glow)"
 	>
-		<!-- Long slender needle pointing straight up at 0deg -->
 		<polygon
 			points="{x - 2.2},{y + 18} {x - 0.9},{y - pointerLength} {x + 0.9},{y - pointerLength} {x + 2.2},{y + 18}"
 			fill="url(#st185-needle-grad)"
 		/>
-		<!-- Bright White-Orange Core Filament -->
 		<line
 			x1={x}
 			y1={y - 18}
