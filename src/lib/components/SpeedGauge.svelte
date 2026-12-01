@@ -3,7 +3,7 @@
 
 	const maxSpeed = 300;
 	const multiplier = 10;
-	const dialUsage = 90;
+	const dialUsage = 180;
 </script>
 
 <circle cx={x} cy={y} r="200" fill="white" stroke="black" />
