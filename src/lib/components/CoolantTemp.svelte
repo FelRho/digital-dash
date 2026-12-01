@@ -9,6 +9,8 @@
     let range = $derived(Math.abs(min) + max)
 
     const radius = 200;
+    const innerRadius = 180
+    const pointerLength = 100
 
     const xLeft = x- radius /3;
     const xRight = x+radius / 3;
@@ -27,10 +29,17 @@
 	transform="rotate({engnineCoolant / range * rangeRotation} {xLeft} {y})"
 	style="will-change: transform;"
 >
-	<line x1={xLeft - 100} y1={y} x2={xLeft} y2={y} stroke="black" class="stroke-3" />
+	<line x1={xLeft - pointerLength} y1={y} x2={xLeft} y2={y} stroke="black" class="stroke-3" />
 </g>
 
 
 
-<circle cx={x + radius / 3} cy={y} r=20 fill="black"/>
+<circle cx={xRight} cy={y} r=20 fill="black"/>
 
+<circle cx={xRight} cy={y} r=20 fill="black"/>
+<g
+	transform="rotate({chargeCoolant / range * rangeRotation} {xRight} {y})"
+	style="will-change: transform;"
+>
+	<line x1={xRight + pointerLength} y1={y} x2={xRight} y2={y} stroke="black" class="stroke-3" />
+</g>
