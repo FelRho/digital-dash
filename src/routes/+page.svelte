@@ -1,4 +1,5 @@
 <script lang="ts">
+	import CoolantTemp from '#lib/components/CoolantTemp.svelte';
 	import ShiftIndicator from '#lib/components/ShiftIndicator.svelte';
 	import Gauge from '#lib/components/SpeedGauge.svelte';
 	import TvisIndicator from '#lib/components/TvisIndicator.svelte';
@@ -26,12 +27,14 @@
 <p>RPM: {rpm}</p>
 <svg width="1500" height="500" class="border-2 border-amber-500">
 	<Gauge value={rpm} x={250} y={250} />
-	<TvisIndicator enabled={enableTVIS} x={700} y={250} />
 	<!--
+		<TvisIndicator enabled={enableTVIS} x={700} y={250} />
 		<GearIndicator x={1000} y={50} gear={currentGear} classic={classicMode} />
+		<ShiftIndicator x={900} y={50} rpm={6000} classic={true}/>
 	 -->
-	<ShiftIndicator x={900} y={50} rpm={6000} classic={true}/>
-	<!--Boostgauge, Sparc indicator, Coolant Temp x2, RPM, GPS-Speed, RPM-slider (Shift indicator)-->
+		<CoolantTemp x={700} y={250} engnineCoolant={60} chargeCoolant={50}/>
+	
+	<!--Boostgauge, Sparc indicator, Coolant Temp x2, RPM, GPS-Speed, startup-animation-->
 </svg>
 
 <div class="flex justify-between gap-3">
